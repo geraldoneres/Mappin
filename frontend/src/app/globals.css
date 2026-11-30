@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Tokens do Design System Mappin — ver docs/design-system.md */
+:root {
+  --background: #faf6ef;
+  --foreground: #1c2b33;
+  --card: #fffdf9;
+  --muted: #f1ebe0;
+  --muted-foreground: #6b6558;
+  --border: #e4dccd;
+  --primary: #b8461f;
+  --primary-hover: #9a3815;
+  --primary-foreground: #fffaf5;
+  --accent: #f6e6d8;
+  --accent-foreground: #8a3414;
+  --sea: #0f4c5c;
+  --destructive: #b42318;
+  --warning: #d98a0b;
+  --ring: #d4623a;
+  --radius: 0.875rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #12181b;
+    --foreground: #f1ebe0;
+    --card: #1a2226;
+    --muted: #232d32;
+    --muted-foreground: #a1a89f;
+    --border: #2f3b41;
+    --primary: #e8794d;
+    --primary-hover: #f09370;
+    --primary-foreground: #1c0d06;
+    --accent: #33231b;
+    --accent-foreground: #f2a583;
+    --sea: #7cc2d0;
+    --destructive: #f2877c;
+    --warning: #f0b43c;
+    --ring: #e8794d;
+  }
+}
+
+:root[data-theme="dark"] {
+  --background: #12181b;
+  --foreground: #f1ebe0;
+  --card: #1a2226;
+  --muted: #232d32;
+  --muted-foreground: #a1a89f;
+  --border: #2f3b41;
+  --primary: #e8794d;
+  --primary-hover: #f09370;
+  --primary-foreground: #1c0d06;
+  --accent: #33231b;
+  --accent-foreground: #f2a583;
+  --sea: #7cc2d0;
+  --destructive: #f2877c;
+  --warning: #f0b43c;
+  --ring: #e8794d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --color-sea: var(--sea);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-fraunces);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+h1, h2, .font-display { font-family: var(--font-fraunces), Georgia, serif; font-optical-sizing: auto; }
+
+::selection { background: var(--accent); color: var(--accent-foreground); }
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pop-in { from { opacity: 0; transform: translate(-50%, -48%) scale(.97) } to { opacity: 1; transform: translate(-50%, -50%) scale(1) } }
