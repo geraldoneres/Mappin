@@ -10,7 +10,8 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import { randomUUID } from 'crypto';
 import { mkdirSync } from 'fs';
-import { diskStorage } from 'multer';
+import { diskStorage, memoryStorage } from 'multer';
+import { put } from '@vercel/blob';
 import { extname } from 'path';
 import { Autenticado } from '../common/auth';
 
@@ -37,7 +38,9 @@ export class MediaController {
         TIPOS.has(file.mimetype)
           ? cb(null, true)
           : cb(new BadRequestException('Apenas imagens JPEG, PNG ou WebP são aceitas.'), false),
-      storage: diskStorage({
+      storage: process.env.BLOB_READ_WRITE_TOKEN
+        ? memoryStorage()
+        : diskStorage({
         destination: (_req, _file, cb) => {
           mkdirSync(UPLOAD_DIR, { recursive: true });
           cb(null, UPLOAD_DIR);
@@ -46,8 +49,13 @@ export class MediaController {
       }),
     }),
   )
-  upload(@UploadedFile() file?: Express.Multer.File) {
+  async upload(@UploadedFile() file?: Express.Multer.File) {
     if (!file) throw new BadRequestException('Envie um arquivo no campo "file".');
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      const nome = `${randomUUID()}${TIPOS.get(file.mimetype)}`;
+      const blob = await put(nome, file.buffer, { access: 'public', contentType: file.mimetype });
+      return { url: blob.url, mediaId: nome, tamanho: file.size };
+    }
     const baseUrl = this.config.get<string>('PUBLIC_URL', 'http://localhost:3000');
     return {
       url: `${baseUrl}/uploads/${file.filename}`,
